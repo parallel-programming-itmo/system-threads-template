@@ -37,7 +37,7 @@ $ ./lab 100000000 < data
 ```
 cmake --preset debug
 cmake --build --preset debug
-./build/debug/system-threads
+./build/debug/lab 1000000
 ```
 
 
@@ -57,7 +57,7 @@ cmake --build --preset debug
 Находясь в корне репозитория (где лежит `.clang-format`), выполните:
 
 ```bash
-clang-format -i $(find . -name "*.cpp" -o -name "*.h")
+clang-format -i src/*.cpp include/*.hpp
 ```
 
 Команда отформатирует **все исходные файлы проекта** на месте (`-i` — in-place).
@@ -67,5 +67,5 @@ clang-format -i $(find . -name "*.cpp" -o -name "*.h")
 Чтобы просто проверить соответствие без перезаписи:
 
 ```bash
-clang-format --dry-run --Werror $(find . -name "*.cpp" -o -name "*.h")
-`
+clang-format --dry-run --Werror src/*.cpp include/*.hpp
+```

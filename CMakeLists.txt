@@ -14,7 +14,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_COMPILER_WARNING_AS_ERROR ON)
 
-add_executable(${PROJECT_NAME}
+find_package(Threads REQUIRED)
+
+add_executable(lab
     src/main.cpp
-    src/Hello.cpp
+    src/monte_carlo.cpp
 )
+target_link_libraries(lab PRIVATE Threads::Threads)
